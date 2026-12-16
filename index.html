@@ -69,7 +69,9 @@ canvas{transform:none}
 #links a{color:#c3edff;padding:8px 0;text-underline-offset:4px;touch-action:manipulation}
 #welcome footer{margin-top:8px}
 @media(max-height:360px){#links{margin:0}#welcome #status{display:none}}
-</style><body><style>
+</style><body><a id="repoLink" href="https://github.com/grebenlabs/LeakCatcher" hidden>Репозиторий GitHub ↗</a><style>
+#repoLink{position:fixed;z-index:3;touch-action:manipulation;align-items:center;justify-content:center;text-decoration:none;color:#edf7ff;background:#17639c;border:1.5px solid #9ae6ff;border-radius:.65em;font-weight:700}
+#repoLink:not([hidden]){display:flex}
 #news{position:fixed;inset:0;z-index:999;background:#031020ed;display:flex;align-items:center;justify-content:center;padding:5%;font:16px/1.45 system-ui;color:#e3f3ff;text-align:center}
 #news[hidden],#news a[hidden]{display:none}
 #news section{width:100%;max-width:380px;max-height:100%;overflow:auto;background:#122d48;border:1px solid #5885ae;border-radius:20px;padding:20px}
@@ -88,7 +90,7 @@ canvas{transform:none}
 <div id="edges"></div>
 <div id="result" hidden><section role="dialog" aria-labelledby="runTitle"><header id="runTitle"></header><strong></strong><small></small><input type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"><p></p><button id="commit"></button><button id="leave"></button></section></div>
 <div id="welcome"><small>GREBEN GAMES</small><img alt="" src="icon.png"><h1>ЛОВЕЦ УТЕЧЕК</h1><p>Ловите капли, собирайте бонусы<br>и побейте свой рекорд!</p>
-<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.1.apk" download>Скачать APK</a></nav><footer>2.0.1　•　WEB　•　RU / EN</footer></div>
+<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.1.apk" download>Скачать APK</a></nav><footer>2.0.2　•　WEB　•　RU / EN</footer></div>
 <div id="boot" hidden><p id="errorStatus"></p></div>
 <canvas width="800" height="1360"></canvas><div id="pads" hidden><button type="button" aria-label="Влево"></button><button type="button" aria-label="Прыжок"></button><button type="button" aria-label="Вправо"></button></div>
 <script>
@@ -181,6 +183,11 @@ function alignPads(){
  pads.style.width=r.width+'px'
  pads.style.height=(r.height*80/viewH)+'px'
 }
+const repoLink=document.getElementById('repoLink')
+function placeRepoLink(){
+ const sx=parseFloat(cv.style.width)/400,sy=parseFloat(cv.style.height)/viewH
+ Object.assign(repoLink.style,{left:(parseFloat(cv.style.left)+24*sx)+'px',top:(parseFloat(cv.style.top)+(508+offset)*sy)+'px',width:352*sx+'px',height:58*sy+'px',fontSize:18*sx+'px'})
+}
 function fit(){
  const vv=window.visualViewport
  const w=vv&&vv.width||window.innerWidth,h=vv&&vv.height||window.innerHeight
@@ -199,7 +206,7 @@ function fit(){
  c.setTransform(2,0,0,2,0,0)
  cv.style.left=((vv&&vv.offsetLeft||0)+l+(w-l-r-side)/2)+'px'
  cv.style.top=(vv&&vv.offsetTop||0)+'px'
- cv.style.width=side+'px';cv.style.height=h+'px';alignPads()
+ cv.style.width=side+'px';cv.style.height=h+'px';alignPads();placeRepoLink()
  return true
 }
 window.addEventListener('orientationchange',()=>{keys.clear();swipes.clear();setTimeout(fit,250)})
@@ -222,7 +229,7 @@ function unlock(){
  for(let f of files.filter(x=>x.endsWith('_sound.wav')))fetch(embedded[f]).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(a=>fx[f.slice(7,-10)]=a).catch(()=>{})
 }
 function sound(k){if(!muted&&fx[k]){let n=ac.createBufferSource();n.buffer=fx[k];n.connect(ac.destination);n.start()}}
-const platform='web',current='2.0.1',pages='https://grebenlabs.github.io/LeakCatcher/',repo='https://github.com/grebenlabs/LeakCatcher'
+const platform='web',current='2.0.2',pages='https://grebenlabs.github.io/LeakCatcher/'
 const panel=document.querySelector('#news'),item=s=>panel.querySelector(s)
 let newer=null,state='idle',checked=0,requestId=0
 function compareVersion(a,b){
@@ -427,7 +434,18 @@ function scene(){
  let u=100;for(let k of [3,0,1,2])if(rem[k]){pic(sprite(k),u,12,20);txt(Math.ceil(rem[k]),23,14,u+34);u+=52}
  c.restore();if(mode==='game'){btn('❚❚',pause,7-rise(),324,69,64,true,24);bottom(['◀',T('↑ Прыжок','↑ Jump'),'▶'],[-1,jump,1])}
 }
+repoLink.onclick=e=>{
+ if(navigator.onLine===false){
+  e.preventDefault()
+  openNews()
+  item('#ver').textContent+='\n'+repoLink.href
+ }
+}
 function draw(now){
+ if(mode==='about'&&repoLink.hidden){
+  repoLink.textContent=T('Репозиторий GitHub ↗','GitHub repository ↗')
+  repoLink.hidden=false
+ }else if(mode!=='about'&&!repoLink.hidden)repoLink.hidden=true
  if(mode==='game'&&pads.hidden){alignPads();pads.hidden=false}
  else if(mode!=='game'&&!pads.hidden)pads.hidden=true
  buttons=[]
@@ -463,8 +481,7 @@ function draw(now){
  for(let i=0;i<3;i++)btn((d===i?'✓  ':'')+level(i),()=>{d=i;save()},175+i*80,24,352,60,d===i)
  bottom([T('Готово','Done')],[menu]);break
  case 'about':title(T('Об игре','About'));pic('launcher',130,115,140)
- ;[T('Ловец утечек','Leak Catcher'),'2.0.1 • Web','© 2026 GREBEN GAMES',T('Для некоммерческого использования','For noncommercial use')].forEach((s,i)=>txt(s,315+i*48,i?17:24))
- btn(T('Репозиторий GitHub ↗','GitHub repository ↗'),()=>{if(navigator.onLine===false){openNews();item('#ver').textContent+='\n'+repo}else if(platform==='android')location.href=repo;else window.open(repo,'_blank','noopener')},508,24,352,58,true)
+ ;[T('Ловец утечек','Leak Catcher'),'2.0.2 • Web','© 2026 GREBEN GAMES',T('Для некоммерческого использования','For noncommercial use')].forEach((s,i)=>txt(s,315+i*48,i?17:24))
  back();break
  case 'help':pic('help_'+(en?'en_':'')+tab,0,0,400,600)
  for(let i=0;i<3;i++)buttons.push({x:14+i*124,y:58,w:124,h:52,fn:()=>tab=i})

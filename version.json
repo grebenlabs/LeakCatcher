@@ -11,14 +11,12 @@
     ]
   },
   "web": {
-    "version": "2.0.1",
+    "version": "2.0.2",
     "ru": [
-      "Проверка обновлений из меню",
-      "Ссылка на GitHub в разделе «Об игре»"
+      "Исправлен переход на GitHub из раздела «Об игре» на iPhone и iPad."
     ],
     "en": [
-      "Check for updates from the menu",
-      "GitHub link in About"
+      "Fixed the GitHub link in About on iPhone and iPad."
     ]
   }
 }

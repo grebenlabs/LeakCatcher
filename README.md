@@ -40,6 +40,6 @@
 
 ---
 
-Web 2.0.1 · Android 2.0.1 · RU / EN
+Web 2.0.2 · Android 2.0.1 · RU / EN
 
 © 2026 GREBEN GAMES. Для некоммерческого использования.
