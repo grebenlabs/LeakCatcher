@@ -1,0 +1,24 @@
+{
+  "android": {
+    "version": "2.0.1",
+    "ru": [
+      "Проверка обновлений из меню",
+      "Ссылка на GitHub в разделе «Об игре»"
+    ],
+    "en": [
+      "Check for updates from the menu",
+      "GitHub link in About"
+    ]
+  },
+  "web": {
+    "version": "2.0.1",
+    "ru": [
+      "Проверка обновлений из меню",
+      "Ссылка на GitHub в разделе «Об игре»"
+    ],
+    "en": [
+      "Check for updates from the menu",
+      "GitHub link in About"
+    ]
+  }
+}

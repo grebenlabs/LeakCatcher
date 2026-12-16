@@ -69,10 +69,26 @@ canvas{transform:none}
 #links a{color:#c3edff;padding:8px 0;text-underline-offset:4px;touch-action:manipulation}
 #welcome footer{margin-top:8px}
 @media(max-height:360px){#links{margin:0}#welcome #status{display:none}}
-</style><body><div id="edges"></div>
+</style><body><style>
+#news{position:fixed;inset:0;z-index:999;background:#031020ed;display:flex;align-items:center;justify-content:center;padding:5%;font:16px/1.45 system-ui;color:#e3f3ff;text-align:center}
+#news[hidden],#news a[hidden]{display:none}
+#news section{width:100%;max-width:380px;max-height:100%;overflow:auto;background:#122d48;border:1px solid #5885ae;border-radius:20px;padding:20px}
+#news,#news *{touch-action:pan-y}
+#news h2{font-size:21px;margin:6px 0}
+#news p{white-space:pre-line;color:#a6dfff;margin:10px auto;overflow-wrap:anywhere}
+#news ul{text-align:left;padding-left:22px}
+#news li::marker{color:#71dfb2}
+#news button,#news a{display:block;width:100%;margin-top:10px;padding:12px 4px;font:bold 16px system-ui;color:white;border:1px solid #6099c3;border-radius:12px;background:#102840;text-decoration:none;cursor:pointer}
+#news a{background:#17639c}
+</style>
+<div id="news" hidden role="dialog" aria-modal="true" aria-labelledby="headline"><section>
+<svg width="48" height="42" viewBox="0 0 48 42" fill="none" stroke="#80d5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30A13 13 0 1 1 35 14A9 9 0 0 1 37 31M24 19V39M16 31L24 39L32 31"/></svg>
+<h2 id="headline"></h2><p id="ver" aria-live="polite"></p><ul></ul>
+<a id="upgrade"></a><button id="retry"></button><button id="later"></button></section></div>
+<div id="edges"></div>
 <div id="result" hidden><section role="dialog" aria-labelledby="runTitle"><header id="runTitle"></header><strong></strong><small></small><input type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"><p></p><button id="commit"></button><button id="leave"></button></section></div>
 <div id="welcome"><small>GREBEN GAMES</small><img alt="" src="icon.png"><h1>ЛОВЕЦ УТЕЧЕК</h1><p>Ловите капли, собирайте бонусы<br>и побейте свой рекорд!</p>
-<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.0-beta6.apk" download>Скачать APK</a></nav><footer>2.0.0　•　WEB BETA 6 R2　•　RU / EN</footer></div>
+<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.1.apk" download>Скачать APK</a></nav><footer>2.0.1　•　WEB　•　RU / EN</footer></div>
 <div id="boot" hidden><p id="errorStatus"></p></div>
 <canvas width="800" height="1360"></canvas><div id="pads" hidden><button type="button" aria-label="Влево"></button><button type="button" aria-label="Прыжок"></button><button type="button" aria-label="Вправо"></button></div>
 <script>
@@ -206,7 +222,80 @@ function unlock(){
  for(let f of files.filter(x=>x.endsWith('_sound.wav')))fetch(embedded[f]).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(a=>fx[f.slice(7,-10)]=a).catch(()=>{})
 }
 function sound(k){if(!muted&&fx[k]){let n=ac.createBufferSource();n.buffer=fx[k];n.connect(ac.destination);n.start()}}
-function menu(){mode='menu';play('menu.mp3')}
+const platform='web',current='2.0.1',pages='https://grebenlabs.github.io/LeakCatcher/',repo='https://github.com/grebenlabs/LeakCatcher'
+const panel=document.querySelector('#news'),item=s=>panel.querySelector(s)
+let newer=null,state='idle',checked=0,requestId=0
+function compareVersion(a,b){
+ const x=a.split('.'),y=b.split('.')
+ for(let i=0;i<3;i++)if(+x[i]!==+y[i])return +x[i]-y[i]
+ return 0
+}
+function showStatus(){
+ if(panel.hidden)return
+ const busy=state==='busy',failed=state==='failed',offline=navigator.onLine===false
+ item('#headline').textContent=newer?T('Доступно обновление!','Update available!'):state==='ok'?T('У вас последняя версия','You’re up to date'):T('Обновления','Updates')
+ item('#ver').textContent=(newer?T('Новая версия ','New version ')+newer.version+'\n':'')+T('Установлена ','Installed ')+current+
+ (offline?T('\nНет интернета. Можно продолжать играть.','\nOffline. You can keep playing.'):busy?T('\nПроверяем…','\nChecking…'):failed?T('\nНет связи с GitHub. Попробуйте позже.','\nGitHub unavailable. Try again later.'):'')+
+ (newer&&(failed||offline)?T('\nДанные последней проверки','\nLast known release'):'')
+ const list=item('ul');list.textContent=''
+ const notes=newer&&newer[en?'en':'ru']
+ if(Array.isArray(notes))for(const note of notes.slice(0,5)){const li=document.createElement('li');li.textContent=String(note).slice(0,160);list.appendChild(li)}
+ const link=item('#upgrade')
+ link.hidden=!newer||offline||failed||busy
+ if(newer){
+ link.href=platform==='android'?pages+'LeakCatcher-'+newer.version+'.apk':pages+'?v='+newer.version
+ link.textContent=platform==='android'?T('Скачать APK','Download APK'):T('Обновить игру','Update game')
+ }
+ item('#retry').disabled=busy
+ item('#retry').textContent=failed||offline?T('Повторить','Retry'):T('Проверить обновления','Check for updates')
+ item('#later').textContent=newer?T('Позже','Later'):T('Назад','Back')
+}
+function checkNews(force=false){
+ if(!force&&Date.now()-checked<14400000)return
+ checked=Date.now()
+ const id=++requestId
+ if(navigator.onLine===false){state='failed';showStatus();return}
+ state='busy';showStatus()
+ function finish(data){
+ if(requestId!==id||state!=='busy')return
+ const release=data&&data[platform]
+ if(release&&typeof release.version==='string'&&/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(release.version)){
+ newer=compareVersion(release.version,current)>0?release:null
+ state='ok'
+ }else state='failed'
+ showStatus()
+ }
+ setTimeout(()=>finish(null),6500)
+ if(platform==='android'){
+ window.releaseResult=(n,data)=>{if(n===id)finish(data)}
+ location.href='app:check'+id
+ }else{
+ const xhr=new XMLHttpRequest()
+ xhr.open('GET',pages+'version.json?t='+checked)
+ xhr.timeout=5500
+ xhr.onload=()=>{try{finish(xhr.status===200?JSON.parse(xhr.responseText):null)}catch(e){finish(null)}}
+ xhr.onerror=xhr.ontimeout=()=>finish(null)
+ xhr.send()
+ }
+}
+window.addEventListener('offline',()=>{requestId++;state='failed';showStatus()})
+window.addEventListener('online',()=>checkNews(true))
+window.addEventListener('focus',()=>checkNews())
+function openNews(){panel.hidden=false;showStatus();if(state!=='busy')checkNews(true);item('#later').focus()}
+item('#later').onclick=()=>panel.hidden=true
+item('#retry').onclick=()=>checkNews(true)
+function bell(){
+ const y=9-rise()
+ btn('',openNews,y,80,162,46,!!newer)
+ txt(T('Обновления','Updates'),y+24,15,175,white,115)
+ c.save();c.translate(101,y+22);c.strokeStyle=white;c.lineWidth=2;c.lineJoin='round'
+ c.beginPath();c.moveTo(-10,7);c.bezierCurveTo(-5,3,-12,-10,0,-10);c.bezierCurveTo(12,-10,5,3,10,7);c.closePath();c.stroke()
+ c.beginPath();c.arc(0,8,3,0,Math.PI);c.stroke()
+ if(newer){c.fillStyle='#dd354c';c.beginPath();c.arc(10,-11,9,0,7);c.fill();txt('1',-10,12,10,'#fff',14)}
+ c.restore()
+}
+
+function menu(){setTimeout(()=>checkNews(),0);mode='menu';play('menu.mp3')}
 function start(a){
  currentEntry=null
  arc=a;score=miss=t=j=v=0;lives=5;x=200;y=600;size=50;slow=1;left=false;speed=3+d*2
@@ -361,6 +450,7 @@ function draw(now){
  case 'menu':
  pic('menu_bg',0,-offset,400,600+offset)
  box(24,78-rise(),352,64);txt(T('ЛОВЕЦ УТЕЧЕК','LEAK CATCHER'),111-rise(),30,200,blue)
+ bell()
  btn(muted?'× ♪':'♪',()=>{muted=!muted;music.muted=muted;save()},9-rise(),16,56,46)
  ;['RUS','ENG'].forEach((a,i)=>btn(a,()=>{en=i;save()},9-rise(),250+65*i,62,46,i===en,15))
  btn(T('Начать игру','Play'),()=>start(false),353,24,352,55,true,21)
@@ -373,7 +463,8 @@ function draw(now){
  for(let i=0;i<3;i++)btn((d===i?'✓  ':'')+level(i),()=>{d=i;save()},175+i*80,24,352,60,d===i)
  bottom([T('Готово','Done')],[menu]);break
  case 'about':title(T('Об игре','About'));pic('launcher',130,115,140)
- ;[T('Ловец утечек','Leak Catcher'),'2.0.0 • Web Beta 6 R2','© 2026 GREBEN GAMES',T('Для некоммерческого использования','For noncommercial use')].forEach((s,i)=>txt(s,315+i*48,i?17:24))
+ ;[T('Ловец утечек','Leak Catcher'),'2.0.1 • Web','© 2026 GREBEN GAMES',T('Для некоммерческого использования','For noncommercial use')].forEach((s,i)=>txt(s,315+i*48,i?17:24))
+ btn(T('Репозиторий GitHub ↗','GitHub repository ↗'),()=>{if(navigator.onLine===false){openNews();item('#ver').textContent+='\n'+repo}else if(platform==='android')location.href=repo;else window.open(repo,'_blank','noopener')},508,24,352,58,true)
  back();break
  case 'help':pic('help_'+(en?'en_':'')+tab,0,0,400,600)
  for(let i=0;i<3;i++)buttons.push({x:14+i*124,y:58,w:124,h:52,fn:()=>tab=i})
@@ -483,6 +574,7 @@ function bindControl(el,pad){
 bindControl(cv,-1)
 Array.from(pads.children).forEach(bindControl)
 window.onkeydown=e=>{
+ if(!panel.hidden){if(e.code==='Escape')panel.hidden=true;return}
  if(e.repeat||e.target===field)return
  let k=e.code
  if(mode==='pause'&&k==='Escape')resume()

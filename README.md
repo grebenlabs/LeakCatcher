@@ -1,6 +1,6 @@
 [![Ловец утечек • GREBEN GAMES](cover.jpg)](https://grebenlabs.github.io/LeakCatcher/)
 
-**[▶ Играть в браузере](https://grebenlabs.github.io/LeakCatcher/)**　·　**[Скачать APK для Android · 9,2 МБ](https://grebenlabs.github.io/LeakCatcher/LeakCatcher-2.0.0-beta6.apk)**　·　[Как установить](https://grebenlabs.github.io/LeakCatcher/guide.html)
+**[▶ Играть в браузере](https://grebenlabs.github.io/LeakCatcher/)**　·　**[Скачать APK для Android · 9,2 МБ](https://grebenlabs.github.io/LeakCatcher/LeakCatcher-2.0.1.apk)**　·　[Как установить](https://grebenlabs.github.io/LeakCatcher/guide.html)
 
 Ловите капли, пока они не коснулись пола. За яблоком можно прыгнуть дважды, а если следующая капля уже у земли, проведите пальцем вниз.
 
@@ -34,8 +34,12 @@
 
 Выберите «Пауза» → «В меню» → «Сохранить и выйти». Если результат вошёл в десятку, укажите имя. В «Результатах» можно выбрать общую таблицу классики, отдельный уровень или аркаду. Рекорды хранятся на устройстве.
 
+## Обновления
+
+Нажмите колокольчик в меню. Красная единица появляется, когда доступна новая версия. Если сеть пропала, продолжайте игру и повторите проверку позже.
+
 ---
 
-Web 2.0.0 Beta 6 R2 · Android 2.0.0 Beta 6 · RU / EN
+Web 2.0.1 · Android 2.0.1 · RU / EN
 
 © 2026 GREBEN GAMES. Для некоммерческого использования.
