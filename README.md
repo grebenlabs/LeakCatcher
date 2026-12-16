@@ -2,6 +2,8 @@
 
 **[▶ Играть в браузере](https://grebenlabs.github.io/LeakCatcher/)**　·　**[Скачать APK для Android · 9,2 МБ](https://grebenlabs.github.io/LeakCatcher/LeakCatcher-2.0.1.apk)**　·　[Как установить](https://grebenlabs.github.io/LeakCatcher/guide.html)
 
+[Дневник разработки](DEVELOPMENT.md) · [Архив версий](https://github.com/grebenlabs/LeakCatcher/tree/version-archive/versions)
+
 Ловите капли, пока они не коснулись пола. За яблоком можно прыгнуть дважды, а если следующая капля уже у земли, проведите пальцем вниз.
 
 **Классика** даёт пять жизней и три уровня сложности. **Аркада** продолжается без ограничения жизней. Темп растёт и снижается после двух промахов подряд.
