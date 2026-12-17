@@ -66,6 +66,9 @@ canvas{transform:none}
 @media(max-height:600px){#welcome small,#welcome footer{margin-top:0;margin-bottom:0}#welcome{justify-content:center}#welcome h1,#welcome #go{margin:8px 0}#welcome img{width:80px}}
 @media(max-height:380px){#welcome small{display:none}#welcome h1{font-size:19px}#welcome #go{padding:10px}}
 #links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0 0;font:600 14px system-ui}
+#sequel{color:#ffdc91;font:600 14px system-ui;touch-action:manipulation;text-underline-offset:3px;padding:5px 0;display:flex;align-items:center;gap:10px}
+@media(min-height:760px){#sequel:before{content:"";width:78px;height:52px;background:url(art/menu.webp?v=2) center/cover;border-radius:6px}}
+@media(max-height:600px){#welcome{justify-content:flex-start}}
 #links a{color:#c3edff;padding:8px 0;text-underline-offset:4px;touch-action:manipulation}
 #welcome footer{margin-top:8px}
 @media(max-height:360px){#links{margin:0}#welcome #status{display:none}}
@@ -90,7 +93,7 @@ canvas{transform:none}
 <div id="edges"></div>
 <div id="result" hidden><section role="dialog" aria-labelledby="runTitle"><header id="runTitle"></header><strong></strong><small></small><input type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"><p></p><button id="commit"></button><button id="leave"></button></section></div>
 <div id="welcome"><small>GREBEN GAMES</small><img alt="" src="icon.png"><h1>ЛОВЕЦ УТЕЧЕК</h1><p>Ловите капли, собирайте бонусы<br>и побейте свой рекорд!</p>
-<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.1.apk" download>Скачать APK</a></nav><footer>2.0.2　•　WEB　•　RU / EN</footer></div>
+<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.1.apk" download>Скачать APK</a></nav><a id="sequel" href="guide.html#menu-art">Ловец утечек 2 · Концепт-арт ↗</a><footer>2.0.2　•　WEB　•　RU / EN</footer></div>
 <div id="boot" hidden><p id="errorStatus"></p></div>
 <canvas width="800" height="1360"></canvas><div id="pads" hidden><button type="button" aria-label="Влево"></button><button type="button" aria-label="Прыжок"></button><button type="button" aria-label="Вправо"></button></div>
 <script>
