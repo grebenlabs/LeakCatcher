@@ -1,4 +1,4 @@
-const scope=self.registration.scope,key='lc-202-5-'+scope
+const scope=self.registration.scope,key='lc-202-6-'+scope
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(key)
  await cache.addAll(['index.html','icon.png','app.webmanifest','guide.html','cover.jpg','play.jpg','bonus.jpg','menu.jpg','leak-catcher-2-night-shift.png','art/menu.webp','art/collector.webp','art/race.webp','art/moscow.webp'].map(path=>new Request(new URL(path,scope),{cache:'reload'})))
