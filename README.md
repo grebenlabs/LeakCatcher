@@ -1,6 +1,6 @@
 [![Ловец утечек • GREBEN GAMES](cover.jpg)](https://grebenlabs.github.io/LeakCatcher/)
 
-**[▶ Играть в браузере](https://grebenlabs.github.io/LeakCatcher/)**　·　**[Скачать APK для Android · 9,2 МБ](https://grebenlabs.github.io/LeakCatcher/LeakCatcher-2.0.1.apk)**　·　[Как установить](https://grebenlabs.github.io/LeakCatcher/guide.html)
+**[▶ Играть в браузере](https://grebenlabs.github.io/LeakCatcher/)**　·　**[Скачать APK для Android · 9,2 МБ](https://grebenlabs.github.io/LeakCatcher/LeakCatcher-2.0.3.apk)**　·　[Как установить](https://grebenlabs.github.io/LeakCatcher/guide.html)
 
 **[▶ Ловец утечек 2 · Играть в демо](https://grebenlabs.github.io/LeakCatcher/demo/)** — три заезда на синей «Буханке» по зимней Москве.
 
@@ -74,6 +74,6 @@ GREBEN GAMES готовит продолжение в духе 16-битных �
 
 ---
 
-Web 2.0.2 · Android 2.0.1 · RU / EN
+Web 2.0.3 · Android 2.0.3 · RU / EN
 
 © 2026 GREBEN GAMES. Для некоммерческого использования.

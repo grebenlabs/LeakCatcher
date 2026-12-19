@@ -93,7 +93,7 @@ canvas{transform:none}
 <div id="edges"></div>
 <div id="result" hidden><section role="dialog" aria-labelledby="runTitle"><header id="runTitle"></header><strong></strong><small></small><input type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"><p></p><button id="commit"></button><button id="leave"></button></section></div>
 <div id="welcome"><small>GREBEN GAMES</small><img alt="" src="icon.png"><h1>ЛОВЕЦ УТЕЧЕК</h1><p>Ловите капли, собирайте бонусы<br>и побейте свой рекорд!</p>
-<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.1.apk" download>Скачать APK</a><a href="guide.html#menu-art">Арт второй части</a><a href="feedback.html">Обратная связь</a><a href="feedback.html#bug">Сообщить об ошибке</a></nav><a id="sequel" href="./demo/">▶ Ловец утечек 2 · Играть в демо</a><footer>2.0.2　•　WEB　•　RU / EN</footer></div>
+<button id="go" disabled>▶　Начать</button><p id="status">Загрузка игры… Включите JavaScript для запуска.</p><nav id="links"><a href="guide.html">Как установить</a><a href="LeakCatcher-2.0.3.apk" download>Скачать APK</a><a href="guide.html#menu-art">Арт второй части</a><a href="feedback.html">Обратная связь</a><a href="feedback.html#bug">Сообщить об ошибке</a></nav><a id="sequel" href="./demo/">▶ Ловец утечек 2 · Играть в демо</a><footer>2.0.3　•　WEB　•　RU / EN</footer></div>
 <div id="boot" hidden><p id="errorStatus"></p></div>
 <canvas width="800" height="1360"></canvas><div id="pads" hidden><button type="button" aria-label="Влево"></button><button type="button" aria-label="Прыжок"></button><button type="button" aria-label="Вправо"></button></div>
 <script>
@@ -189,7 +189,7 @@ function alignPads(){
 const repoLink=document.getElementById('repoLink')
 function placeRepoLink(){
  const sx=parseFloat(cv.style.width)/400,sy=parseFloat(cv.style.height)/viewH
- Object.assign(repoLink.style,{left:(parseFloat(cv.style.left)+24*sx)+'px',top:(parseFloat(cv.style.top)+(508+offset)*sy)+'px',width:352*sx+'px',height:58*sy+'px',fontSize:18*sx+'px'})
+ Object.assign(repoLink.style,{left:(parseFloat(cv.style.left)+24*sx)+'px',top:(parseFloat(cv.style.top)+(372+offset)*sy)+'px',width:352*sx+'px',height:52*sy+'px',fontSize:18*sx+'px'})
 }
 function fit(){
  const vv=window.visualViewport
@@ -232,7 +232,7 @@ function unlock(){
  for(let f of files.filter(x=>x.endsWith('_sound.wav')))fetch(embedded[f]).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(a=>fx[f.slice(7,-10)]=a).catch(()=>{})
 }
 function sound(k){if(!muted&&fx[k]){let n=ac.createBufferSource();n.buffer=fx[k];n.connect(ac.destination);n.start()}}
-const platform='web',current='2.0.2',pages='https://grebenlabs.github.io/LeakCatcher/'
+const platform='web',current='2.0.3',pages='https://grebenlabs.github.io/LeakCatcher/'
 const panel=document.querySelector('#news'),item=s=>panel.querySelector(s)
 let newer=null,state='idle',checked=0,requestId=0
 function compareVersion(a,b){
@@ -444,6 +444,11 @@ repoLink.onclick=e=>{
   item('#ver').textContent+='\n'+repoLink.href
  }
 }
+let feedbackUntil=0
+function feedback(bug){
+ if(navigator.onLine===false){feedbackUntil=Date.now()+4000;return}
+ location.href=pages+'feedback.html?lang='+(en?'en':'ru')+'&platform='+platform+(bug?'#bug':'')
+}
 function draw(now){
  if(mode==='about'&&repoLink.hidden){
   repoLink.textContent=T('Репозиторий GitHub ↗','GitHub repository ↗')
@@ -483,8 +488,11 @@ function draw(now){
  case 'level':title(T('Сложность','Difficulty'))
  for(let i=0;i<3;i++)btn((d===i?'✓  ':'')+level(i),()=>{d=i;save()},175+i*80,24,352,60,d===i)
  bottom([T('Готово','Done')],[menu]);break
- case 'about':title(T('Об игре','About'));pic('launcher',130,115,140)
- ;[T('Ловец утечек','Leak Catcher'),'2.0.2 • Web','© 2026 GREBEN GAMES',T('Для некоммерческого использования','For noncommercial use')].forEach((s,i)=>txt(s,315+i*48,i?17:24))
+ case 'about':title(T('Об игре','About'));pic('launcher',149,95,102)
+ ;[T('Ловец утечек','Leak Catcher'),'2.0.3 • Web','© 2026 GREBEN GAMES',T('Для некоммерческого использования','For noncommercial use')].forEach((s,i)=>txt(s,230+i*34,i?17:24))
+ btn(T('Обратная связь','Feedback'),()=>feedback(false),435,24,352,55,true)
+ btn(T('Сообщить об ошибке','Report a bug'),()=>feedback(true),501,24,352,55)
+ if(Date.now()<feedbackUntil)txt(T('Нет интернета. Попробуйте позже.','Offline. Try again later.'),578,16,200,'#ffdc91')
  back();break
  case 'help':pic('help_'+(en?'en_':'')+tab,0,0,400,600)
  for(let i=0;i<3;i++)buttons.push({x:14+i*124,y:58,w:124,h:52,fn:()=>tab=i})

@@ -24,6 +24,7 @@ function render(){
  p.textContent=statusKey?states[statusKey][+en]:''
 }
 function init(){topic.selectedIndex=location.hash==='#bug'?1:0;render()}
+f.elements.game.selectedIndex=new URLSearchParams(location.search).get('platform')==='android'?1:0
 window.onhashchange=init;init();b.disabled=false
 topic.onchange=m.oninput=()=>{if(!b.disabled){statusKey='';render()}}
 f.onsubmit=async e=>{

@@ -1,22 +1,24 @@
 {
   "android": {
-    "version": "2.0.1",
+    "version": "2.0.3",
     "ru": [
-      "Проверка обновлений из меню",
-      "Ссылка на GitHub в разделе «Об игре»"
+      "Обратная связь и сообщения об ошибках в разделе «Об игре»",
+      "Выбор языка и платформы в форме"
     ],
     "en": [
-      "Check for updates from the menu",
-      "GitHub link in About"
+      "Feedback and bug reports in About",
+      "Automatic language and platform selection"
     ]
   },
   "web": {
-    "version": "2.0.2",
+    "version": "2.0.3",
     "ru": [
-      "Исправлен переход на GitHub из раздела «Об игре» на iPhone и iPad."
+      "Обратная связь и сообщения об ошибках в разделе «Об игре»",
+      "Выбор языка и платформы в форме"
     ],
     "en": [
-      "Fixed the GitHub link in About on iPhone and iPad."
+      "Feedback and bug reports in About",
+      "Automatic language and platform selection"
     ]
   }
 }
