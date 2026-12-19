@@ -1,24 +1,28 @@
 {
   "android": {
-    "version": "2.0.3",
+    "version": "2.1.1",
     "ru": [
-      "Обратная связь и сообщения об ошибках в разделе «Об игре»",
-      "Выбор языка и платформы в форме"
+      "Онлайн-топ для аркады и каждого уровня классики",
+      "Единое имя в обеих таблицах. Без имени вы играете как «Игрок»",
+      "Звук быстрого спуска и обновлённые подсказки"
     ],
     "en": [
-      "Feedback and bug reports in About",
-      "Automatic language and platform selection"
+      "Online leaderboards for Arcade and each Classic difficulty",
+      "One name for both tables. Leave it blank to play as Player",
+      "Fast descent sound and updated tips"
     ]
   },
   "web": {
-    "version": "2.0.3",
+    "version": "2.1.1",
     "ru": [
-      "Обратная связь и сообщения об ошибках в разделе «Об игре»",
-      "Выбор языка и платформы в форме"
+      "Онлайн-топ для аркады и каждого уровня классики",
+      "Единое имя в обеих таблицах. Без имени вы играете как «Игрок»",
+      "Звук быстрого спуска и обновлённые подсказки"
     ],
     "en": [
-      "Feedback and bug reports in About",
-      "Automatic language and platform selection"
+      "Online leaderboards for Arcade and each Classic difficulty",
+      "One name for both tables. Leave it blank to play as Player",
+      "Fast descent sound and updated tips"
     ]
   }
 }
