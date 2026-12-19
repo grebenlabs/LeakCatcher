@@ -4,6 +4,8 @@
 
 **[▶ Ловец утечек 2 · Играть в демо](https://grebenlabs.github.io/LeakCatcher/demo/)** — три заезда на синей «Буханке» по зимней Москве.
 
+[Обратная связь](https://grebenlabs.github.io/LeakCatcher/feedback.html) · [Сообщить об ошибке](https://grebenlabs.github.io/LeakCatcher/feedback.html#bug)
+
 [Дневник разработки](DEVELOPMENT.md) · [Архив версий](https://github.com/grebenlabs/LeakCatcher/tree/version-archive/versions)
 
 Ловите капли, пока они не коснулись пола. За яблоком можно прыгнуть дважды, а если следующая капля уже у земли, проведите пальцем вниз.
