@@ -1,4 +1,4 @@
-const key='lc-beta211-5'
+const key='lc-beta211-6'
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./index.html','./icon.png','./app.webmanifest'])))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
